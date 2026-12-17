@@ -103,7 +103,7 @@ public:
     /// \param[out] result is a <em>size*(n+1) x m</em> matrix, where each column corresponds to an evaluation value
     /// and the first \a size rows include the function values, the second \a size rows include the first derivatives and so on up to order \a n.
     /// Each of the \a size rows corresponds to a basis function.
-    virtual void evalAllDers_into(const gsMatrix<T> & u, int n, gsMatrix<T>& result) const;
+    virtual void evalAllDers_into(const gsMatrix<T> & u, int n, std::vector<gsMatrix<T> >& result, bool sameElement = false) const;
     /// \brief Evaluates all derivatives up to order \a n of the i-th basis function at values \a u.
     /// \param u    evaluation values as <em>1 x m</em> matrix.
     /// \param n    derivative order
